@@ -3,6 +3,7 @@
 importScripts('extractor.js');
 const DEFAULT_PORT = 17831;
 const PROTOCOL = 1;
+const CONNECTOR_BUILD = '20261125';  // 构建号：同一版本号的不同构建靠它区分（桌面端按构建号比对）。
 let socket = null, pingTimer = null, reconnectTimer = null;
 let connecting = false, pairedReady = false;
 // rev120 1.4.9: concurrent collect tasks, one per tab. Keyed by job_id;
@@ -54,7 +55,8 @@ async function identity(cfg) {
   return {profile_name:cfg.profile_name||('Chrome '+cfg.instance_id.slice(0,6)), profile_directory:cfg.profile_directory||'',
     profile_path:cfg.profile_path||'', channel_label:cfg.channel_label||'',
     browser_brand:brand,browser_version:version,os:p.os,arch:p.arch,
-    extension_version:chrome.runtime.getManifest().version};
+    extension_version:chrome.runtime.getManifest().version,
+    build:CONNECTOR_BUILD};
 }
 function newToken() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
